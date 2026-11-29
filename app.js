@@ -209,3 +209,4 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.copy!==undefined){const p=t.parentNode.querySelector("pre");navigator.clipboard&&navigator.clipboard.writeText(p.innerText).catch(()=>{});t.textContent="تم النسخ"}
  const b=t.closest(".challenge .opts button");if(b){const q=EPS[+(location.hash.split("/")[2])].q;const ok=+b.dataset.a===q.a;b.parentNode.querySelectorAll("button").forEach(x=>x.className="");b.className=ok?"right":"wrong";const r=b.closest(".challenge").querySelector(".res");r.textContent=ok?"صح! "+q.ex:"جرب تاني.";r.style.color=ok?"#12915c":"#d63a49"}});
 addEventListener("hashchange",route);route();
+if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
