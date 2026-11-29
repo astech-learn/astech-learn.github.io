@@ -233,7 +233,7 @@ let filter="all";
 const V={
 home:()=>`<div class="dua" role="note">أسألكم الدعاء بالرحمة والمغفرة لجدي</div><section class="hero"><div class="hero-text">${greet()}<span class="pill">مجاني بالكامل</span><h1>تعلم البرمجة <span class="hl">من الصفر</span></h1><p>كورس C++ مترتب حلقة بحلقة: فيديو، ملخص، كود جاهز، وتحدي.</p><div class="cta"><a class="btn" href="#/c/cpp/lesson/0">ابدأ من الحلقة 0</a><a class="btn ghost" href="#/courses">كل الكورسات</a></div><div class="slogan" dir="ltr">Learn. Code. Simplify.</div></div>
 <div class="hero-code" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><pre dir="ltr">${hl(EPS[1].code)}</pre></div></section>
-<section class="stats"><div><b>${EPS.length}</b><span>حلقة في الكورس</span></div><div><b>${live().length}</b><span>حلقة منشورة</span></div><div><b>${Q.length}</b><span>تمرين بمستويات</span></div><div><b>٠ ج</b><span>مجاني بالكامل</span></div></section>
+<section class="stats"><div><b>${EPS.length}</b><span>حلقة في الكورس</span></div><div><b>${live().length}</b><span>حلقة منشورة</span></div><div><b>${Q.length}</b><span>تمرين بمستويات</span></div><div><b>٠ جنيه</b><span>مجاني بالكامل</span></div></section>
 <section class="block"><h2>الكورسات</h2><p class="sub">الكورسات المتاحة على المنصة.</p><div class="cgrid">${COURSES.map(ccard).join("")}</div></section>
 <section class="block"><h2>الحلقات المنشورة · C++ من الصفر</h2><p class="sub">ابدأ من الأول أو كمل من اللي وقفت عنده.</p><div class="grid">${live().map(card).join("")}</div></section>
 <section class="block"><h2>تدرّب واكسب نقط</h2><p class="sub">25 سؤال في كل حلقة بتبدأ سهلة وبتتصاعد. كل غلطة بتتشرح، وكل إجابة صح بتقرّبك من المستوى اللي بعده.</p><div class="levels">${LV.map(v=>`<a class="lvcard" href="#/c/cpp/practice"><span class="big2">${v.icon}</span><b>${v.name}</b><small>${Q.filter(q=>q.l===v.id&&q.ep===1).length} سؤال في كل حلقة · ${v.pts} نقطة للسؤال</small></a>`).join("")}</div></section>
@@ -253,7 +253,7 @@ return `<div class="page">${subnav("practice")}<h1>التمارين والتحد
 <div class="filters epf">${eps.map(e=>`<a class="chip ${e===n?"on":""}" href="#/c/cpp/practice/${e}">${locked(EPS[e])?"🔒 ":""}الحلقة ${e} · ${cnt(e)}/${Q.filter(q=>q.ep===e).length}</a>`).join("")}</div>
 <div class="pbox"><div class="plv"><span class="big2">${LV[cl-1].icon}</span><div><small>مستواك في الحلقة ${n}</small><b>${LV[cl-1].name}</b></div></div><div class="ppts"><b>${t}</b><small>نقطة (من ${maxPts()})</small></div>
 <div class="pnext"><div class="bar"><div class="fill" data-w="${pctN}"></div></div><small>${c>=NEED_NEXT?`فتحت الحلقة ${n+1}!`:`باقي ${NEED_NEXT-c} إجابة صح عشان تفتح الحلقة ${n+1}`}</small></div></div>
-<p class="rule">${c} من ${NEED_NEXT} إجابة صح مطلوبة${nOne?` · ${nOne} عندهم محاولة تانية`:""}${nWrong?` · ${nWrong} غلط مرتين`:""}</p>
+<p class="rule">${c>=NEED_NEXT?`اكتمل المطلوب: ${c} إجابة صح`:`${c} من ${NEED_NEXT} إجابة صح مطلوبة`}${nOne?` · ${nOne} عندهم محاولة تانية`:""}${nWrong?` · ${nWrong} غلط مرتين`:""}</p>
 <div class="stp" role="group" aria-label="حالة الأسئلة">${sts}</div>
 <p class="legend"><span class="lg ok"></span>صح من أول مرة <span class="lg ok2"></span>صح من التانية <span class="lg one"></span>غلط مرة <span class="lg rev"></span>غلط مرتين <span class="lg new"></span>لسه</p>
 ${LV.map(v=>{const g=own.filter(q=>q.l===v.id);return g.length?`<h2 class="lvh">${v.name}</h2><div class="qs">${g.map(q=>qCard(q,own.indexOf(q))).join("")}</div>`:""}).join("")}</div>`},
@@ -293,7 +293,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.bug){const q=Q.find(x=>x.id===t.dataset.bug),x=+t.dataset.x,st=state(q);if((st==="new"||st==="one")&&!(att[q.id]||[]).includes(x)){if(x===q.ans)award(q);else{wrongAdd(q.id,x);rerender()}}}
  if(t.dataset.f){filter=t.dataset.f;rerender()}
  if(t.dataset.copy!==undefined){const p=t.parentNode.querySelector("pre");navigator.clipboard&&navigator.clipboard.writeText(p.innerText).catch(()=>{});t.textContent="تم النسخ"}
- const b=t.closest(".challenge .opts button");if(b){const q=EPS[+(location.hash.split("/")[2])].q;const ok=+b.dataset.a===q.a;b.parentNode.querySelectorAll("button").forEach(x=>x.className="");b.className=ok?"right":"wrong";const r=b.closest(".challenge").querySelector(".res");r.innerHTML=ok?"صح! "+bd(q.ex):"جرب تاني.";r.style.color=ok?"#12915c":"#d63a49"}});
+ const b=t.closest(".challenge .opts button");if(b){const q=EPS[+((location.hash.match(/lesson\/(\d+)/)||[])[1])].q;const ok=+b.dataset.a===q.a;b.parentNode.querySelectorAll("button").forEach(x=>x.className="");b.className=ok?"right":"wrong";const r=b.closest(".challenge").querySelector(".res");r.innerHTML=ok?"صح! "+bd(q.ex):"جرب تاني.";r.style.color=ok?"#12915c":"#d63a49"}});
 addEventListener("hashchange",route);route();
 try{if(!getName()&&!sessionStorage.getItem(SK))askName()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
