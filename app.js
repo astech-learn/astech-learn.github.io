@@ -20,7 +20,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e)
 const live=()=>EPS.filter(e=>e.live);
 const pct=()=>live().length?Math.round(live().filter(e=>done.has(e.n)).length/live().length*100):0;
 const hl=c=>c.replace(/(\/\/.*)|("[^"]*")|\b(int|double|char|bool|string|return|using|namespace|include)\b|([&<>])/g,(m,cm,st,kw,ch)=>{const x=m.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");return cm?`<span class="c">${x}</span>`:st?`<span class="s">${x}</span>`:kw?`<span class="k">${x}</span>`:x});
-const card=e=>`<div class="card"><div class="top"><span class="num">EP ${String(e.n).padStart(2,"0")}</span><span class="tag ${e.live?"live":"soon"}">${e.live?"منشورة":locked(e)?"مقفولة":"قريبًا"}</span></div><h3>${e.t}</h3><p>${e.d}</p><div class="row"><a class="go" href="#/c/cpp/lesson/${e.n}">افتح الدرس ←</a>${e.live?`<label><input type="checkbox" data-n="${e.n}" ${done.has(e.n)?"checked":""}> خلصتها</label>`:""}</div></div>`;
+const card=e=>`<div class="card"><div class="top"><span class="num">EP ${String(e.n).padStart(2,"0")}</span><span class="tag ${e.live&&!locked(e)?"live":"soon"}">${locked(e)?"مقفولة":e.live?"منشورة":"قريبًا"}</span></div><h3>${e.t}</h3><p>${e.d}</p><div class="row"><a class="go" href="#/c/cpp/lesson/${e.n}">${locked(e)?"مقفولة":"افتح الدرس"} ←</a>${e.live&&!locked(e)?`<label><input type="checkbox" data-n="${e.n}" ${done.has(e.n)?"checked":""}> خلصتها</label>`:""}</div></div>`;
 
 const NEED_NEXT=15;
 const LV=[{id:1,name:"مبتدئ",icon:"1",need:0,pts:10},{id:2,name:"متوسط",icon:"2",need:5,pts:20},{id:3,name:"تفكير عميق",icon:"3",need:15,pts:40}];
@@ -179,7 +179,8 @@ function epPractice(n){const own=Q.filter(q=>q.ep===n),prev=n>1?Q.filter(q=>q.ep
  <p class="sub">${own.length} سؤال: ${own.filter(q=>q.l===1).length} مبتدئ، ${own.filter(q=>q.l===2).length} متوسط، ${own.filter(q=>q.l===3).length} تفكير عميق.</p><a class="btn" href="#/c/cpp/practice/${n}">ابدأ تمارين الحلقة ${n} ←</a>
  ${n>1?`<div class="linkbox"><b>الربط بالحلقات السابقة</b><p>راجع الحلقات اللي قبل كده وتمارينها قبل ما تكمل:</p><div class="filters">${chips}</div>${prev.length?`<h4>مراجعة من الحلقة ${n-1}</h4><div class="qs">${prev.filter(q=>q.l===1).slice(0,2).map((q,i)=>qCard(q,i)).join("")}</div>`:""}</div>`:""}</section>`}
 const firstSoon=()=>EPS.find(e=>!e.live).n;
-const prevEp=e=>e.n-1;const locked=e=>e.n===firstSoon()&&cnt(prevEp(e))<NEED_NEXT;
+const locked=e=>e.n>=2&&(e.live||e.n===firstSoon())&&(cnt(e.n-1)<NEED_NEXT||locked(EPS[e.n-1]));
+const prevEp=e=>{let t=e;while(t.n>=2&&locked(EPS[t.n-1]))t=EPS[t.n-1];return t.n-1};
 const lockBox=e=>`<div class="lockbox"><div class="lk"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2>الحلقة ${e.n} مقفولة</h2><p>بتتفتح بعد ما تجاوب ${NEED_NEXT} سؤال صح من أول مرة في تمارين الحلقة ${prevEp(e)}.</p><div class="bar"><div class="fill" data-w="${Math.min(100,Math.round(cnt(prevEp(e))/NEED_NEXT*100))}"></div></div><p class="plabel">جاوبت ${cnt(prevEp(e))} من ${NEED_NEXT}</p><a class="btn" href="#/c/cpp/practice/${prevEp(e)}">روح لتمارين الحلقة ${prevEp(e)}</a></div>`;
 const COURSES=[{id:"cpp",t:"C++ من الصفر",d:"أساسيات البرمجة بلغة C++ حلقة بحلقة: فيديو، ملخص، كود، وتمارين بمستويات.",on:true,tag:"C++"},
 {id:"next1",t:"كورس جديد",d:"كورس تاني جاي قريب على القناة.",on:false,tag:"قريبًا"},{id:"next2",t:"كورس جديد",d:"كورس تالت جاي قريب على القناة.",on:false,tag:"قريبًا"}];
@@ -202,9 +203,10 @@ ${e.vid?`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed
 ${e.pts.length?`<div class="cols"><div><h4>ملخص سريع</h4><ul class="checks">${e.pts.map(p=>`<li>${p}</li>`).join("")}</ul>${e.mistake?`<h4>خطأ شائع</h4><p class="warn">${e.mistake}</p>`:""}</div><div>${e.code?`<h4>الكود</h4><div class="codebox"><button class="copy" data-copy>نسخ</button><pre dir="ltr">${hl(e.code)}</pre></div>`:""}${e.q?`<h4>التحدي</h4><div class="challenge"><p>إيه ناتج الكود ده؟</p><code dir="ltr">${e.q.t.replace(/</g,"&lt;")}</code><div class="opts">${e.q.o.map((o,i)=>`<button data-a="${i}">${o}</button>`).join("")}</div><div class="res"></div></div>`:""}</div></div>`:`<p class="sub">الملخص والكود والتحدي هيتضافوا مع نزول الحلقة.</p>`}</article>${epPractice(e.n)}
 <div class="lnav">${n>0?`<a class="btn ghost" href="#/c/cpp/lesson/${n-1}">→ السابقة</a>`:"<span></span>"}${n<EPS.length-1?`<a class="btn" href="#/c/cpp/lesson/${n+1}">التالية ←</a>`:""}</div></div>`},
 practice:a=>{const eps=qEps();let n=+a;if(!eps.includes(n)){n=eps.find(e=>cnt(e)<NEED_NEXT)||eps[eps.length-1]}
+if(locked(EPS[n]))return `<div class="page">${subnav("practice")}${lockBox(EPS[n])}</div>`;
 const cl=curLevel(n),sel=openLv[n]||cl,t=total(),nx=LV[cl],own=Q.filter(q=>q.ep===n);const pctN=nx?Math.min(100,Math.round((cnt(n)-LV[cl-1].need)/(nx.need-LV[cl-1].need)*100)):100;
 return `<div class="page">${subnav("practice")}<h1>التمارين والتحديات</h1><p class="sub">كل حلقة ليها ${own.length} سؤال. جاوب ${NEED_NEXT} صح من أول مرة عشان تفتح الحلقة اللي بعدها. بتتحفظ على جهازك.</p>
-<div class="filters epf">${eps.map(e=>`<a class="chip ${e===n?"on":""}" href="#/c/cpp/practice/${e}">الحلقة ${e} · ${cnt(e)}/${Q.filter(q=>q.ep===e).length}</a>`).join("")}</div>
+<div class="filters epf">${eps.map(e=>`<a class="chip ${e===n?"on":""}" href="#/c/cpp/practice/${e}">${locked(EPS[e])?"🔒 ":""}الحلقة ${e} · ${cnt(e)}/${Q.filter(q=>q.ep===e).length}</a>`).join("")}</div>
 <div class="pbox"><div class="plv"><span class="big2">${LV[cl-1].icon}</span><div><small>مستواك في الحلقة ${n}</small><b>${LV[cl-1].name}</b></div></div><div class="ppts"><b>${t}</b><small>نقطة (من ${maxPts()})</small></div>
 <div class="pnext"><div class="bar"><div class="fill" data-w="${pctN}"></div></div><small>${nx?`باقي ${Math.max(0,nx.need-cnt(n))} إجابة صح على مستوى «${nx.name}»`:"وصلت لأعلى مستوى في الحلقة. برافو!"}</small></div></div>
 <p class="rule">${cnt(n)>=NEED_NEXT?`فتحت الحلقة ${n+1}!`:`${cnt(n)} من ${NEED_NEXT} إجابة صح لفتح الحلقة ${n+1}`}</p>
