@@ -181,3 +181,5 @@ footer .cr{margin:0}
 .skiprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 18px}.skiprow p{margin:0;font-weight:600}
 
 .emo{width:1.25em;height:1.25em;vertical-align:-.25em;margin-inline-start:.15em}
+
+code,pre,.codebox,.challenge code{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
