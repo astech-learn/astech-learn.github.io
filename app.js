@@ -240,7 +240,7 @@ function route(){const h=(location.hash||"#/").slice(2).split("/");let r=h[0]||"
  if(r==="c"){const c=COURSES.find(x=>x.id===h[1]&&x.on);if(!c){r="courses"}else{const sub=h[2]||"course";r=sub==="lesson"?"lesson":sub;arg=h[3]}}
  $("#app").innerHTML=r==="lesson"?V.lesson(+arg||0):(V[r]||V.home)(arg);fillW($("#app"));
  const top=(h[0]==="c"||r==="course"||r==="lesson")?"courses":r;
- document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===top));scrollTo(0,0)}
+ document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===top));document.querySelector(".dua").hidden=!(V[r]===V.home||!V[r]);scrollTo(0,0)}
 function rerender(){const y=scrollY;route();scrollTo(0,y)}
 document.addEventListener("change",e=>{const n=e.target.dataset.n;if(n!==undefined){e.target.checked?done.add(+n):done.delete(+n);save();rerender();if(e.target.checked)showBoard("done",0)}});
 document.addEventListener("click",e=>{const t=e.target;
