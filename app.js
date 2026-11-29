@@ -205,7 +205,7 @@ const subnav=a=>`<div class="crumb"><a href="#/courses">الكورسات</a> / <
 const ccard=c=>c.on?`<a class="ccard" href="#/c/${c.id}"><span class="ctag">${c.tag}</span><h3 role="heading" aria-level="2">${c.t}</h3><p>${c.d}</p><div class="cmeta"><span>${EPS.length} حلقة</span><span>${live().length} منشورة</span><span>${Q.length} تمرين</span></div><span class="btn small">ادخل الكورس ←</span></a>`:`<div class="ccard soonc"><span class="ctag">${c.tag}</span><h3 role="heading" aria-level="2">${c.t}</h3><p>${c.d}</p></div>`;
 let filter="all";
 const V={
-home:()=>`<section class="hero"><div class="hero-text"><span class="pill">مجاني بالكامل · بالعربي المصري</span><h1>اتعلم البرمجة <span class="hl">من الصفر</span><br>وبسّطها.</h1><p>كورس C++ مترتب حلقة بحلقة: فيديو، ملخص، كود جاهز، وتحدي.</p><div class="cta"><a class="btn" href="#/c/cpp/lesson/0">ابدأ من الحلقة 0</a><a class="btn ghost" href="#/courses">كل الكورسات</a></div><div class="slogan" dir="ltr">Learn. Code. Simplify.</div></div>
+home:()=>`<div class="dua" role="note">أسألكم الدعاء بالرحمة والمغفرة لجدي</div><section class="hero"><div class="hero-text"><span class="pill">مجاني بالكامل · بالعربي المصري</span><h1>اتعلم البرمجة <span class="hl">من الصفر</span><br>وبسّطها.</h1><p>كورس C++ مترتب حلقة بحلقة: فيديو، ملخص، كود جاهز، وتحدي.</p><div class="cta"><a class="btn" href="#/c/cpp/lesson/0">ابدأ من الحلقة 0</a><a class="btn ghost" href="#/courses">كل الكورسات</a></div><div class="slogan" dir="ltr">Learn. Code. Simplify.</div></div>
 <div class="hero-code" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><pre dir="ltr">${hl(EPS[1].code)}</pre></div></section>
 <section class="stats"><div><b>${EPS.length}</b><span>حلقة في الكورس</span></div><div><b>${live().length}</b><span>حلقة منشورة</span></div><div><b>${Q.length}</b><span>تمرين بمستويات</span></div><div><b>٠ ج</b><span>مجاني بالكامل</span></div></section>
 <section class="block"><h2>الكورسات</h2><p class="sub">الكورسات المتاحة على المنصة.</p><div class="cgrid">${COURSES.map(ccard).join("")}</div></section>
@@ -241,7 +241,7 @@ function route(){const h=(location.hash||"#/").slice(2).split("/");let r=h[0]||"
  if(r==="c"){const c=COURSES.find(x=>x.id===h[1]&&x.on);if(!c){r="courses"}else{const sub=h[2]||"course";r=sub==="lesson"?"lesson":sub;arg=h[3]}}
  $("#app").innerHTML=r==="lesson"?V.lesson(+arg||0):(V[r]||V.home)(arg);fillW($("#app"));iso($("#app"));
  const top=(h[0]==="c"||r==="course"||r==="lesson")?"courses":r;
- document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===top));document.querySelector(".dua").hidden=!(V[r]===V.home||!V[r]);scrollTo(0,0)}
+ document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===top));scrollTo(0,0)}
 function rerender(){const y=scrollY;route();scrollTo(0,y)}
 document.addEventListener("change",e=>{const n=e.target.dataset.n;if(n!==undefined){e.target.checked?done.add(+n):done.delete(+n);save();rerender();if(e.target.checked)showBoard("done",0)}});
 document.addEventListener("click",e=>{const t=e.target;
