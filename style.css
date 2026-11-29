@@ -59,7 +59,7 @@ code{font-family:"JetBrains Mono",Consolas,monospace;background:#eef3ff;color:#1
 .copy{position:absolute;left:10px;top:10px;font:inherit;font-size:12px;background:#1d2c52;color:#cfe0ff;border:0;border-radius:8px;padding:3px 12px;cursor:pointer}
 .challenge{background:#f1f6ff;border:1px solid #cfe0ff;border-radius:12px;padding:14px}
 .challenge p{margin:0 0 6px;font-weight:700}
-.opts{display:flex;gap:8px;margin-top:12px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .opts button{font:inherit;font-family:Inter,sans-serif;font-weight:700;flex:1;padding:8px;border-radius:10px;border:1px solid #b8cdf5;background:#fff;cursor:pointer}
 .opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
 .res{margin-top:8px;font-weight:700;min-height:24px}
@@ -147,3 +147,4 @@ img.logo{display:block;width:40px;height:40px;background:none;box-shadow:none;ob
 #app{min-height:100vh}
 .opts.stack{flex-direction:column}.opts.stack button,.opts.qo button{text-align:start;min-width:0;overflow-wrap:anywhere}.opts.stack button{padding:12px 14px}.qcard{min-width:0}
 @media(max-width:800px){.opts{flex-direction:column}.opts button{padding:12px 14px}}
+.opts button{width:100%;text-align:start;line-height:1.6;font-size:15px}
