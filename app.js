@@ -50,7 +50,7 @@ const ALL=[
 {"id": "e1_13", "ep": 1, "l": 2, "k": "bug", "t": "لغز: دوس على السطر اللي فيه الغلطة.", "ls": ["#include <iostream>", "using namespace std;", "int main() {", "    cout \"Hi\";", "    return 0;", "}"], "ans": 3},
 {"id": "e1_14", "ep": 1, "l": 2, "k": "mcq", "t": "الكود ده بيطلع خطأ ليه؟", "o": ["لأن حرف C الكبير في Cout غلط", "لأن نسيت نكتب return في آخر main", "لأن نسيت علامات التنصيص حوالين النص", "لأن لازم نكتب endl في آخر السطر"], "a": 0, "c": "Cout << \"Hi\";"},
 {"id": "e1_15", "ep": 1, "l": 2, "k": "mcq", "t": "شيلنا سطر #include <iostream> من البرنامج. إيه اللي هيحصل؟", "o": ["البرنامج هيشتغل ويطبع Hi عادي", "خطأ في الترجمة، cout مش معروفة", "البرنامج هيشتغل ويطبع سطر فاضي", "البرنامج هيشتغل ويطبع Hi مرتين"], "a": 1, "c": "using namespace std;\nint main() {\n    cout << \"Hi\";\n}"},
-{"id": "e1_16", "ep": 1, "l": 2, "k": "mcq", "t": "إيه اللي هيحصل لو كتبت cout << Hello; من غير علامات تنصيص؟", "o": ["هيطبع سطر فاضي ويكمل عادي", "هيطبع Hello; بالفاصلة المنقوطة", "هيطبع كلمة Hello على الشاشة عادي", "خطأ، لأن Hello هتتفهم كمتغير مش معرّف"], "a": 3},
+{"id": "e1_16", "ep": 1, "l": 2, "k": "mcq", "t": "إيه اللي هيحصل لو كتبت cout << Hello; من غير علامات تنصيص؟", "o": ["هيطبع سطر فاضي ويكمل عادي", "هيطبع Hello; بالفاصلة المنقوطة", "هيطبع كلمة Hello على الشاشة عادي", "خطأ، لأن Hello متغير مش معرّف"], "a": 3},
 {"id": "e1_17", "ep": 1, "l": 2, "k": "mcq", "t": "كتبنا mian بدل main. إيه اللي هيحصل؟", "o": ["مش هيبني لأن مفيش دالة main", "هيبني ويطبع 0 على الشاشة", "هيبني ويطبع كلمة mian", "هيبني ويشتغل عادي جدًا"], "a": 0, "c": "int mian() {\n    cout << \"Hi\";\n}"},
 {"id": "e1_18", "ep": 1, "l": 2, "k": "mcq", "t": "return 0; في آخر main معناها إيه؟", "o": ["البرنامج هيطبع 0", "في خطأ", "البرنامج خلص بنجاح", "البرنامج هيرجع من الأول"], "a": 2},
 {"id": "e1_19", "ep": 1, "l": 2, "k": "mcq", "t": "إيه ناتج الكود؟", "c": "cout << 2 * 5;", "o": ["7", "10", "25", "2 * 5"], "a": 1},
@@ -63,7 +63,7 @@ const ALL=[
 {"id": "e2_1", "ep": 2, "l": 1, "k": "mcq", "t": "أنهي نوع بيخزن الرقم 3.14؟", "o": ["int", "char", "double", "bool"], "a": 2},
 {"id": "e2_2", "ep": 2, "l": 1, "k": "mcq", "t": "أنهي نوع بيخزن حرف واحد زي 'A'؟", "o": ["double", "int", "char", "string"], "a": 2},
 {"id": "e2_3", "ep": 2, "l": 1, "k": "mcq", "t": "إيه هو المتغير؟", "o": ["مكان في الذاكرة ليه اسم ونوع", "سطر بيبدأ بـ #include في أول الملف", "أمر بيطبع كلام على الشاشة", "علامة بتنهي كل سطر في الكود"], "a": 0},
-{"id": "e2_4", "ep": 2, "l": 1, "k": "mcq", "t": "cin >> x; بتعمل إيه؟", "o": ["تطبع قيمة x على الشاشة", "تعرّف دالة جديدة اسمها x", "تقرأ من المستخدم وتحطها في x", "تمسح قيمة x من الذاكرة"], "a": 2},
+{"id": "e2_4", "ep": 2, "l": 1, "k": "mcq", "t": "cin >> x; بتعمل إيه؟", "o": ["تطبع قيمة x على الشاشة فورًا", "تعرّف دالة جديدة وتسميها x", "تقرأ من المستخدم وتحطها في x", "تمسح قيمة x من الذاكرة تمامًا"], "a": 2},
 {"id": "e2_5", "ep": 2, "l": 1, "k": "mcq", "t": "أنهي سطر بيقرأ رقم صحيح من المستخدم ويخزنه في age؟", "o": ["cin >> age;", "age >> cin;", "cin << age;", "cout << age;"], "a": 0},
 {"id": "e2_6", "ep": 2, "l": 1, "k": "mcq", "t": "أنهي نوع هتستخدمه لتخزين الكلمة Ahmed؟", "o": ["char", "double", "int", "string"], "a": 3},
 {"id": "e2_7", "ep": 2, "l": 1, "k": "mcq", "t": "إيه ناتج الكود؟", "c": "const int a = 5;\ncout << a + 2;", "o": ["7", "2", "5", "a + 2"], "a": 0},
@@ -175,6 +175,7 @@ const ptsOf=q=>sec.has(q.id)?Math.round(lvPts(q.l)/2):lvPts(q.l);
 const total=()=>Q.filter(q=>solved.has(q.id)).reduce((s,q)=>s+ptsOf(q),0);
 const maxPts=()=>Q.reduce((s,q)=>s+lvPts(q.l),0);
 const cnt=n=>Q.filter(q=>q.ep===n&&solved.has(q.id)).length;const cntAll=()=>Q.filter(q=>solved.has(q.id)).length;const qEps=()=>[...new Set(Q.map(q=>q.ep))].sort();const epMax=n=>Q.filter(q=>q.ep===n).reduce((s,q)=>s+lvPts(q.l),0);
+try{if(!localStorage.getItem("astech-am2")){localStorage.setItem("astech-am2","1");if([...done].some(n=>n>=1)&&!done.has(0)){done.add(0);save()}}}catch(e){}
 try{if(!localStorage.getItem("astech-am1")){localStorage.setItem("astech-am1","1");let ch=0;[...new Set(Q.map(q=>q.ep))].forEach(n=>{if(cnt(n)>=NEED_NEXT&&!done.has(n)){done.add(n);ch=1}});if(ch)save()}}catch(e){}
 const curLevel=n=>{let c=1;LV.forEach(v=>{if(cnt(n)>=v.need)c=v.id});return c};
 let openLv={},answered={};
@@ -213,7 +214,7 @@ function qCard(q,i){const k=q.k||"mcq",s=state(q),rev=s==="ok"||s==="ok2"||s==="
  if(k==="bug"){
   return `<div class="qcard" ${id}>${head}<div class="ordbox" dir="ltr">${q.ls.map((l,x)=>`<button class="ln ${rev&&x===q.ans?"right":w.includes(x)?"wrong":""}" data-bug="${q.id}" data-x="${x}" ${rev||w.includes(x)?"disabled":""}>${hl(l)}</button>`).join("")}</div>${rev?fullWhy(q):s==="one"?wrongNote(q,w[0]):""}${s==="rev"?restart(q.id):""}</div>`}
  return `<div class="qcard" ${id}>${head}${q.c?`<div class="codebox"><pre dir="ltr">${hl(q.c.replace(/\\n/g,"\n"))}</pre></div>`:""}<div class="opts qo${q.o.some(o=>o.length>14)?" stack":""}">${q.o.map((o,j)=>`<button dir="${/[\u0600-\u06FF]/.test(o)?"rtl":"ltr"}" data-q="${q.id}" data-j="${j}" class="${rev&&j===q.a?"right":w.includes(j)?"wrong":""}" ${rev||w.includes(j)?"disabled":""}>${opt(o)}</button>`).join("")}</div>${rev?fullWhy(q):s==="one"?wrongNote(q,w[0]):""}${s==="rev"?restart(q.id):""}</div>`}
-function award(q){if(solved.has(q.id))return;const before=curLevel(q.ep),c0=cnt(q.ep);if(tries(q.id)>=1)sec.add(q.id);solved.add(q.id);savePts();if(cnt(q.ep)>=NEED_NEXT&&!done.has(q.ep)){done.add(q.ep);save()}const ev=(cnt(q.ep)===NEED_NEXT&&c0<NEED_NEXT)?"open":curLevel(q.ep)>before?"lv":"ok";rerender();showBoard(ev,ptsOf(q),q.ep)}
+function award(q){if(solved.has(q.id))return;const before=curLevel(q.ep),c0=cnt(q.ep);if(tries(q.id)>=1)sec.add(q.id);solved.add(q.id);savePts();if(cnt(q.ep)>=NEED_NEXT&&!done.has(q.ep)){done.add(q.ep);done.add(0);save()}const ev=(cnt(q.ep)===NEED_NEXT&&c0<NEED_NEXT)?"open":curLevel(q.ep)>before?"lv":"ok";rerender();showBoard(ev,ptsOf(q),q.ep)}
 
 function epPractice(n){const own=Q.filter(q=>q.ep===n),prev=n>1?Q.filter(q=>q.ep===n-1):[];
  if(n<1||!own.length)return "";
