@@ -170,7 +170,7 @@ footer .cr{margin:0}
 .nmbox label{display:block;font-weight:700;margin-bottom:6px}
 .nmbox input{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:2px solid #8a96b4;border-radius:10px;color:#0b1020;background:#fff}
 .nmrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.nmrow .btn{font:inherit;font-weight:700;cursor:pointer}
-.greet{margin:0 0 14px;color:#d5dcef}.linkbtn{background:none;border:0;color:#7cc0ff;text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
+.greet{margin:0 0 14px;color:#d5dcef;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.linkbtn{background:none;border:0;color:#7cc0ff;text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
 
 .filters.epf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .epf .chip{text-align:center;padding:9px 8px;white-space:nowrap;font-size:14px}
@@ -183,3 +183,6 @@ footer .cr{margin:0}
 .emo{width:1.25em;height:1.25em;vertical-align:-.25em;margin-inline-start:.15em}
 
 code,pre,.codebox,.challenge code{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+.xfer{margin-top:28px;padding:20px;border:1px solid var(--line,#d8e0f0);border-radius:16px;background:#fff}.xfer h2{margin:0 0 6px}.xfer h3{margin:18px 0 8px}.xrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.xta{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #c5d0e6;border-radius:12px;font:13px/1.5 JetBrains Mono,ui-monospace,monospace;color:#0b1330;background:#f5f7fb;resize:vertical}.xta:focus-visible{outline:3px solid #1677FF;outline-offset:2px}.xmsg{min-height:1.5em;margin:6px 0 0;color:#0a5c2e;font-weight:600}
+.xerr{color:#b3001b}.xta::placeholder{color:#5b6679;opacity:1}
