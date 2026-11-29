@@ -1,0 +1,10 @@
+# AS Tech
+
+> منصة مجانية لتعلم C++ من الصفر بالعربي المصري: حلقات فيديو وتمارين بمستويات وشرح لكل إجابة غلط. من قناة A.S_Tech على يوتيوب. بدون حسابات.
+
+## الصفحات
+
+- [الرئيسية](https://astech-learn.github.io/): نظرة عامة على المنصة
+- [الكورسات](https://astech-learn.github.io/#/courses): قائمة الكورسات
+- [كورس C++](https://astech-learn.github.io/#/c/cpp): الحلقات والتمارين
+- [عن القناة](https://astech-learn.github.io/#/about): عن قناة AS Tech
