@@ -163,7 +163,6 @@ const ALL=[
 const Q=ALL.map(q=>({...q,deep:q.l===3}));
 const PK="astech-pts";let solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem(PK)||"[]"))}catch(e){}
 let failed=new Set();try{failed=new Set(JSON.parse(localStorage.getItem(PK+"-f")||"[]"))}catch(e){}
-try{if(!localStorage.getItem("astech-am1")){localStorage.setItem("astech-am1","1");let ch=0;[...new Set(Q.map(q=>q.ep))].forEach(n=>{if(cnt(n)>=NEED_NEXT&&!done.has(n)){done.add(n);ch=1}});if(ch)save()}}catch(e){}
 const AK="astech-att";let att={};try{att=JSON.parse(localStorage.getItem(AK)||"{}")||{}}catch(e){att={}}
 let sec=new Set();try{sec=new Set(JSON.parse(localStorage.getItem(PK+"-2")||"[]"))}catch(e){}
 failed.forEach(id=>{if(!solved.has(id)&&!(att[id]&&att[id].length))att[id]=[-1]});
@@ -176,6 +175,7 @@ const ptsOf=q=>sec.has(q.id)?Math.round(lvPts(q.l)/2):lvPts(q.l);
 const total=()=>Q.filter(q=>solved.has(q.id)).reduce((s,q)=>s+ptsOf(q),0);
 const maxPts=()=>Q.reduce((s,q)=>s+lvPts(q.l),0);
 const cnt=n=>Q.filter(q=>q.ep===n&&solved.has(q.id)).length;const cntAll=()=>Q.filter(q=>solved.has(q.id)).length;const qEps=()=>[...new Set(Q.map(q=>q.ep))].sort();const epMax=n=>Q.filter(q=>q.ep===n).reduce((s,q)=>s+lvPts(q.l),0);
+try{if(!localStorage.getItem("astech-am1")){localStorage.setItem("astech-am1","1");let ch=0;[...new Set(Q.map(q=>q.ep))].forEach(n=>{if(cnt(n)>=NEED_NEXT&&!done.has(n)){done.add(n);ch=1}});if(ch)save()}}catch(e){}
 const curLevel=n=>{let c=1;LV.forEach(v=>{if(cnt(n)>=v.need)c=v.id});return c};
 let openLv={},answered={};
 
