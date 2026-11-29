@@ -205,7 +205,7 @@ const subnav=a=>`<div class="crumb"><a href="#/courses">الكورسات</a> / <
 const ccard=c=>c.on?`<a class="ccard" href="#/c/${c.id}"><span class="ctag">${c.tag}</span><h3 role="heading" aria-level="2">${c.t}</h3><p>${c.d}</p><div class="cmeta"><span>${EPS.length} حلقة</span><span>${live().length} منشورة</span><span>${Q.length} تمرين</span></div><span class="btn small">ادخل الكورس ←</span></a>`:`<div class="ccard soonc"><span class="ctag">${c.tag}</span><h3 role="heading" aria-level="2">${c.t}</h3><p>${c.d}</p></div>`;
 let filter="all";
 const V={
-home:()=>`<div class="dua" role="note">أسألكم الدعاء بالرحمة والمغفرة لجدي</div><section class="hero"><div class="hero-text"><span class="pill">مجاني بالكامل · بالعربي المصري</span><h1>اتعلم البرمجة <span class="hl">من الصفر</span><br>وبسّطها.</h1><p>كورس C++ مترتب حلقة بحلقة: فيديو، ملخص، كود جاهز، وتحدي.</p><div class="cta"><a class="btn" href="#/c/cpp/lesson/0">ابدأ من الحلقة 0</a><a class="btn ghost" href="#/courses">كل الكورسات</a></div><div class="slogan" dir="ltr">Learn. Code. Simplify.</div></div>
+home:()=>`<div class="dua" role="note">أسألكم الدعاء بالرحمة والمغفرة لجدي</div><section class="hero"><div class="hero-text">${greet()}<span class="pill">مجاني بالكامل · بالعربي المصري</span><h1>اتعلم البرمجة <span class="hl">من الصفر</span><br>وبسّطها.</h1><p>كورس C++ مترتب حلقة بحلقة: فيديو، ملخص، كود جاهز، وتحدي.</p><div class="cta"><a class="btn" href="#/c/cpp/lesson/0">ابدأ من الحلقة 0</a><a class="btn ghost" href="#/courses">كل الكورسات</a></div><div class="slogan" dir="ltr">Learn. Code. Simplify.</div></div>
 <div class="hero-code" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><pre dir="ltr">${hl(EPS[1].code)}</pre></div></section>
 <section class="stats"><div><b>${EPS.length}</b><span>حلقة في الكورس</span></div><div><b>${live().length}</b><span>حلقة منشورة</span></div><div><b>${Q.length}</b><span>تمرين بمستويات</span></div><div><b>٠ ج</b><span>مجاني بالكامل</span></div></section>
 <section class="block"><h2>الكورسات</h2><p class="sub">الكورسات المتاحة على المنصة.</p><div class="cgrid">${COURSES.map(ccard).join("")}</div></section>
@@ -237,6 +237,17 @@ about:()=>`<div class="page about"><div><h1>عن AS Tech</h1><p>قناة بتش�
 function fillW(root){root.querySelectorAll("[data-w]").forEach(x=>{x.style.width=Math.max(0,Math.min(100,+x.dataset.w||0))+"%"})}
 function iso(root){const re=/[A-Za-z][A-Za-z0-9+#]*(?:[ .][A-Za-z][A-Za-z0-9+#]*)*/g,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];let n;while(n=w.nextNode()){if(/[A-Za-z]/.test(n.nodeValue)&&!n.parentNode.closest("code,pre,bdi,[dir=ltr],script,style,textarea,input"))list.push(n)}
 list.forEach(t=>{const v=t.nodeValue;if(!re.test(v))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(v)){if(m.index>i)f.append(v.slice(i,m.index));const b=document.createElement("bdi");b.dir="ltr";b.textContent=m[0];f.append(b);i=m.index+m[0].length}if(i<v.length)f.append(v.slice(i));t.replaceWith(f)})}
+const NK="astech-name",SK="astech-nm-skip";
+const getName=()=>{try{return(localStorage.getItem(NK)||"").trim()}catch(e){return""}};
+const greet=()=>{const n=getName();return n?`<p class="greet">أهلاً يا <bdi dir="auto">${esc(n)}</bdi>، كمّل من حيث وقفت. <button type="button" class="linkbtn" data-act="rename">غيّر الاسم</button></p>`:`<p class="greet"><button type="button" class="linkbtn" data-act="rename">اكتب اسمك</button></p>`};
+function closeName(){const d=document.getElementById("nm");if(d)d.remove()}
+function askName(){if(document.getElementById("nm"))return;const d=document.createElement("div");d.id="nm";d.className="nm";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","nmt");
+d.innerHTML=`<form class="nmbox"><h2 id="nmt">اسمك إيه؟</h2><p>اكتب اسمك عشان نرحب بيك ونحفظه على جهازك. مش لازم يكون اسمك الحقيقي، أي اسم يعجبك، بس عشان تبقى موجود على المنصة.</p><label for="nmi">الاسم</label><input id="nmi" maxlength="20" required autocomplete="off" value="${esc(getName())}"><div class="nmrow"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" data-act="skip">بعدين</button></div></form>`;
+document.body.append(d);d.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const v=d.querySelector("input").value.trim().slice(0,20);if(!v)return;try{localStorage.setItem(NK,v)}catch(x){}closeName();route()});
+const i=d.querySelector("input");i.focus();i.select()}
+const skipName=()=>{try{sessionStorage.setItem(SK,"1")}catch(e){}closeName()};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(!a)return;if(a.dataset.act==="rename")askName();else if(a.dataset.act==="skip")skipName()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("nm"))skipName()});
 function route(){const h=(location.hash||"#/").slice(2).split("/");let r=h[0]||"home",arg=h[1];
  if(r==="c"){const c=COURSES.find(x=>x.id===h[1]&&x.on);if(!c){r="courses"}else{const sub=h[2]||"course";r=sub==="lesson"?"lesson":sub;arg=h[3]}}
  $("#app").innerHTML=r==="lesson"?V.lesson(+arg||0):(V[r]||V.home)(arg);fillW($("#app"));iso($("#app"));
@@ -258,4 +269,5 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.copy!==undefined){const p=t.parentNode.querySelector("pre");navigator.clipboard&&navigator.clipboard.writeText(p.innerText).catch(()=>{});t.textContent="تم النسخ"}
  const b=t.closest(".challenge .opts button");if(b){const q=EPS[+(location.hash.split("/")[2])].q;const ok=+b.dataset.a===q.a;b.parentNode.querySelectorAll("button").forEach(x=>x.className="");b.className=ok?"right":"wrong";const r=b.closest(".challenge").querySelector(".res");r.innerHTML=ok?"صح! "+bd(q.ex):"جرب تاني.";r.style.color=ok?"#12915c":"#d63a49"}});
 addEventListener("hashchange",route);route();
+try{if(!getName()&&!sessionStorage.getItem(SK))askName()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
