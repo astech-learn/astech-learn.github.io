@@ -160,6 +160,6 @@ img.logo{display:block;width:40px;height:40px;background:none;box-shadow:none;ob
 .opts button:disabled:not(.right):not(.wrong){color:#6a7690;background:#f4f7fd}.opts button:disabled{opacity:1}
 .whyl li{color:#1c2740}.whyl li .mk{color:inherit}.whyl .n .mk{color:#b3263a}.whyl .y .mk{color:#0d6b47}
 .tag.live{color:#0b6b43}
-.dua{margin:0 0 10px;font-size:15px;color:#d5dcef}
+.dua{background:#0b1a3a;color:#eaf0ff;text-align:center;font-size:17px;font-weight:600;padding:12px 16px;border-bottom:1px solid #1d3568}
 footer .cr{margin:0}
 .slogan{text-align:right}
