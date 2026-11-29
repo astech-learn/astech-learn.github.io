@@ -143,3 +143,4 @@ a.ccard:hover{transform:translateY(-3px);border-color:#1677FF}
 .qcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--lb))}
+img.logo{display:block;width:40px;height:40px;background:none;box-shadow:none;object-fit:cover}
