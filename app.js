@@ -318,8 +318,11 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.f){filter=t.dataset.f;rerender()}
  if(t.dataset.copy!==undefined){const p=t.parentNode.querySelector("pre");navigator.clipboard&&navigator.clipboard.writeText(p.innerText).catch(()=>{});t.textContent="تم النسخ"}
  const b=t.closest(".challenge .opts button");if(b){const q=EPS[+((location.hash.match(/lesson\/(\d+)/)||[])[1])].q;const ok=+b.dataset.a===q.a;b.parentNode.querySelectorAll("button").forEach(x=>x.className="");b.className=ok?"right":"wrong";const r=b.closest(".challenge").querySelector(".res");r.innerHTML=ok?"صح! "+bd(q.ex):"جرب تاني.";r.style.color=ok?"#12915c":"#d63a49"}});
-let gcLast="";
-function track(){const p=location.hash.replace(/^#/,"")||"/";if(p===gcLast)return;gcLast=p;const go=()=>{try{goatcounter.count({path:p,title:document.title})}catch(e){}};if(window.goatcounter&&goatcounter.count)go();else{const s=document.getElementById("gc");s&&s.addEventListener("load",go,{once:true})}}
+window.goatcounter=window.goatcounter||{};goatcounter.no_onload=true;
+function loadGC(){const s=document.createElement("script");s.id="gc";s.async=true;s.dataset.goatcounter="https://astech.goatcounter.com/count";s.src="https://gc.zgo.at/count.js";s.addEventListener("load",()=>{gcQ.splice(0).forEach(f=>f())});document.head.appendChild(s)}
+addEventListener("load",()=>setTimeout(loadGC,1500));
+const gcQ=[];let gcLast="";
+function track(){const p=location.hash.replace(/^#/,"")||"/";if(p===gcLast)return;gcLast=p;const go=()=>{try{goatcounter.count({path:p,title:document.title})}catch(e){}};if(window.goatcounter&&goatcounter.count)go();else gcQ.push(go)}
 addEventListener("hashchange",()=>{route();track()});route();track();
 try{if(!getName()&&!sessionStorage.getItem(SK))askName()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
