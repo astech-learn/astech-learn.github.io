@@ -383,7 +383,7 @@ function route(){const h=(location.hash||"#/").slice(2).split("/");let r=h[0]||"
  document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.r===top));scrollTo(0,0)}
 function rerender(){const y=scrollY;route();scrollTo(0,y)}
 document.addEventListener("change",e=>{const n=e.target.dataset.n;if(n!==undefined){e.target.checked?done.add(+n):done.delete(+n);save();rerender();if(e.target.checked)showBoard("done",0)}});
-document.addEventListener("click",e=>{const t=e.target;
+document.addEventListener("click",e=>{const t0=e.target,t=(t0.closest&&t0.closest("[data-close],[data-lv],[data-q],[data-restart],[data-goto],[data-ord],[data-orm],[data-chk],[data-bug],[data-f],[data-copy]"))||t0;
  if(t.dataset.close!==undefined){$("#board").classList.remove("show")}
  if(t.dataset.lv){openLv[+t.dataset.ep]=+t.dataset.lv;rerender()}
  if(t.dataset.q){const q=Q.find(x=>x.id===t.dataset.q),j=+t.dataset.j,st=state(q);if((st==="new"||st==="one")&&!(att[q.id]||[]).includes(j)){if(j===q.a)award(q);else{wrongAdd(q.id,j);rerender()}}}
